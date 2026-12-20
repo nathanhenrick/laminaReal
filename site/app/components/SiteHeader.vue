@@ -15,7 +15,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoTeclar))
 </script>
 
 <template>
-  <header class="top" :data-aberto="aberto ? '' : undefined" data-aos="fade-down" data-aos-duration="900">
+  <header class="top" :data-aberto="aberto ? '' : undefined">
     <NuxtLink class="logo" to="/#topo" aria-label="Lâmina Real Barbearia, início" @click="fechar"><LogoMarca /></NuxtLink>
     <nav id="nav-principal" aria-label="Principal">
       <NuxtLink to="/#cardapio" @click="fechar">Serviços</NuxtLink>
