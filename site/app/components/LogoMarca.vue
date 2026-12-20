@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ nome?: string; rodape?: boolean; pequeno?: boolean; empilhada?: boolean }>()
+defineProps<{ nome?: string; rodape?: boolean; pequeno?: boolean; empilhada?: boolean; semSub?: boolean }>()
 </script>
 
 <template>
@@ -10,7 +10,7 @@ defineProps<{ nome?: string; rodape?: boolean; pequeno?: boolean; empilhada?: bo
       <path class="thin" d="M20 52h24" /><circle class="dot" cx="32" cy="52" r="1.3" />
       <circle class="dot" cx="25" cy="52" r=".9" /><circle class="dot" cx="39" cy="52" r=".9" />
     </svg>
-    <span class="logo-txt"><b>{{ nome ?? 'Lâmina Real' }}</b><i v-if="!empilhada">Barbearia</i></span>
+    <span class="logo-txt"><b>{{ nome ?? 'Lâmina Real' }}</b><i v-if="!empilhada && !semSub">Barbearia</i></span>
   </span>
 </template>
 

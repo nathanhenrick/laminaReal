@@ -23,7 +23,7 @@ watch(() => rota.fullPath, () => (aberto.value = false))
       <button type="button" :aria-expanded="aberto" aria-controls="menu-admin" aria-label="Abrir o menu" @click="aberto = true">
         <i class="bi bi-list" aria-hidden="true" />
       </button>
-      <NuxtLink to="/" aria-label="Lâmina Real, ver o site"><span class="site"><LogoMarca pequeno /></span></NuxtLink>
+      <NuxtLink to="/" aria-label="Lâmina Real, ver o site"><span class="site"><LogoMarca pequeno sem-sub /></span></NuxtLink>
     </header>
 
     <AdminMenu :recolhido="recolhido" :aberto="aberto" @recolher="recolhido = !recolhido" @fechar="aberto = false" />
@@ -114,6 +114,7 @@ watch(() => rota.fullPath, () => (aberto.value = false))
 
   .conteudo {
     margin-left: var(--largura-menu);
+    transition: margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     padding: 72px 32px 48px;
   }
 }

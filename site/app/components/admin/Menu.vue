@@ -39,7 +39,7 @@ async function sair() {
       </button>
 
       <NuxtLink to="/" class="logo" title="Volta ao site" aria-label="Lâmina Real, ver o site">
-        <span class="site"><LogoMarca pequeno /></span>
+        <span class="site"><LogoMarca pequeno sem-sub /></span>
       </NuxtLink>
 
       <nav aria-label="Menu do painel">
@@ -103,7 +103,8 @@ async function sair() {
   visibility: hidden;
   transition:
     transform 0.25s ease,
-    visibility 0.25s;
+    visibility 0.25s,
+    width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .menu.aberto {
@@ -162,6 +163,13 @@ nav {
 }
 
 .secao {
+  max-height: 3rem;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-height 0.35s ease,
+    padding 0.35s ease,
+    opacity 0.2s ease;
   padding: 14px 8px 4px;
   font-size: 10px;
   font-weight: 700;
@@ -188,7 +196,18 @@ nav {
   cursor: pointer;
   transition:
     background 0.2s ease,
-    padding 0.2s ease;
+    padding 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    gap 0.35s ease,
+    font-size 0.35s ease;
+}
+
+.texto {
+  max-width: 14rem;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s ease;
 }
 
 .item.atual {
@@ -198,8 +217,15 @@ nav {
 }
 
 @media (hover: hover) {
-  .item:hover:not(.atual) {
+  .menu:not(.recolhido) .item:hover:not(.atual) {
     padding-left: 16px;
+    background: rgba(242, 234, 216, 0.07);
+    color: var(--tinta);
+  }
+}
+
+@media (hover: hover) {
+  .menu.recolhido .item:hover:not(.atual) {
     background: rgba(242, 234, 216, 0.07);
     color: var(--tinta);
   }
@@ -207,7 +233,11 @@ nav {
 
 @media (prefers-reduced-motion: reduce) {
   .menu,
-  .item {
+  .item,
+  .texto,
+  .secao,
+  .menu :deep(.logo-txt),
+  .menu :deep(.logo-marca) {
     transition: none;
   }
 }
@@ -230,18 +260,41 @@ nav {
     display: none;
   }
 
-  .recolhido .logo :deep(.logo-txt) {
-    display: none;
+  .logo :deep(.logo-txt) {
+    max-width: 12rem;
+    overflow: hidden;
+    transition:
+      max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.25s ease;
   }
 
-  .recolhido .secao,
+  .logo :deep(.logo-marca) {
+    transition: gap 0.35s ease;
+  }
+
+  .recolhido .logo :deep(.logo-txt) {
+    max-width: 0;
+    opacity: 0;
+  }
+
+  .recolhido .logo :deep(.logo-marca) {
+    gap: 0;
+  }
+
+  .recolhido .secao {
+    max-height: 0;
+    padding-block: 0;
+    opacity: 0;
+  }
+
   .recolhido .texto {
-    display: none;
+    max-width: 0;
+    opacity: 0;
   }
 
   .recolhido .item {
-    justify-content: center;
-    padding: 6px;
+    gap: 0;
+    padding: 6px 19px;
     font-size: 20px;
   }
 
