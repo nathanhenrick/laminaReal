@@ -197,6 +197,21 @@ export async function iniciarCena(): Promise<() => void> {
     const halfH = 6.4 * Math.tan(rad(16)), halfW = halfH * (innerWidth / innerHeight);
     if (innerWidth / innerHeight > 1.05) { heroX = halfW * .4; heroY = 0; heroS = 1; secY = 0; secS = 1; rimK = 1; }
     else { heroX = 0; heroY = -.8; heroS = .56; secY = .1; secS = .8; rimK = 1; }
+    // Em tela vertical, desce a cena até o topo do poste/cadeira ficar abaixo do texto do início.
+    if (!(innerWidth / innerHeight > 1.05) && !isStatic) {
+      const txt = document.querySelector('.hero-txt');
+      const alvo = txt ? txt.getBoundingClientRect().bottom + scrollY + 24 : 0;
+      const topo = new THREE.Vector3();
+      const abaixo = (y) => {
+        camera.updateMatrixWorld(true); rig.position.set(0, y, 0); rig.scale.setScalar(heroS); rig.updateMatrixWorld(true);
+        const b = new THREE.Box3().setFromObject(chair).union(new THREE.Box3().setFromObject(pole));
+        topo.set(0, b.max.y, 0).project(camera);
+        return (1 - topo.y) / 2 * H >= alvo;
+      };
+      let y = heroY;
+      while (!abaixo(y) && y > -6) y -= .1;
+      heroY = y;
+    }
     // Poste de barbeiro: em telas estreitas, puxa para dentro para não ser cortado na borda.
     const larguraNoPoste = 7.82 * Math.tan(rad(16)) * camera.aspect;
     pole.position.x = Math.min(1.05, (.6 * larguraNoPoste) / (innerWidth / innerHeight > 1.05 ? 1 : .8));
