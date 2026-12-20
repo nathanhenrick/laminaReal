@@ -156,4 +156,46 @@ textarea:focus {
   font-size: 12px;
   color: var(--erro);
 }
+
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
+select::picker-icon {
+  color: var(--ouro);
+}
+
+::picker(select) {
+  padding: 4px;
+  border: 1px solid var(--ouro);
+  border-radius: 8px;
+  background: var(--superficie);
+}
+
+select option {
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--tinta);
+}
+
+select option:hover,
+select option:focus-visible {
+  background: var(--ouro);
+  color: var(--sobre-ouro);
+}
+
+select option:checked {
+  color: var(--ouro-hi);
+  font-weight: 600;
+}
+
+select option:checked:hover {
+  color: var(--sobre-ouro);
+}
+
+select option::checkmark {
+  display: none;
+}
 </style>

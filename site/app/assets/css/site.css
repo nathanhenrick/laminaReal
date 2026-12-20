@@ -12,9 +12,9 @@ html.static .site #cena{position:absolute}
   padding:.5rem var(--pad);background:var(--bg);border-bottom:1px solid var(--line)}
 .site .logo{font:700 1.25rem/1 var(--serif);text-decoration:none;letter-spacing:.02em}
 .site .logo,.site .foot-logo{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--ink);--s:1}
-.site .logo-emb{display:block;width:calc(52px*var(--s));height:calc(52px*var(--s));fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.site .logo-emb{display:block;width:calc(52px*var(--s));height:calc(52px*var(--s));fill:none;stroke:var(--emblema);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .site .logo-emb .thin{stroke-width:.5;opacity:.55}
-.site .logo-emb .dot{fill:var(--accent);stroke:none}
+.site .logo-emb .dot{fill:var(--emblema);stroke:none}
 .site .logo-txt{display:grid;gap:.3rem;line-height:1}
 .site .logo-txt b{font:400 calc(1.5rem*var(--s))/1 'Rye',var(--serif);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 .site .logo-txt i{font:500 calc(.58rem*var(--s))/1 var(--sans);font-style:normal;letter-spacing:.32em;text-transform:uppercase;color:var(--accent)}
@@ -146,7 +146,7 @@ html.tools3d .site .item:hover .ico,html.tools3d .site .item:focus-visible .ico{
 @media (max-width:480px){.site .row{grid-template-columns:1fr}}
 .site .field{display:grid;gap:.5rem}
 .site label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.site input,.site select{width:100%;min-height:3.1rem;padding:0 .9rem;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:0;font:inherit;color-scheme:dark}
+.site input,.site select{width:100%;min-height:3.1rem;padding:0 .9rem;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:0;font:inherit}
 .site input:hover,.site select:hover{border-color:var(--muted)}
 .site input:focus-visible,.site select:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
 .site select option{background:var(--bg-menu);color:var(--ink)}
@@ -281,3 +281,34 @@ html.tools3d .site .item:hover .ico,html.tools3d .site .item:focus-visible .ico{
 .site .hero .lead{color:var(--muted)}
 @media (max-width:1000px){.site .top .nav-cta-pc{display:none}}
 @media (max-width:1000px){.site .hero .info{color-scheme:dark;--ink:#f2ead8;--muted:#b4ac9c;--line:rgba(242,234,216,.16);color:var(--muted)}}
+
+/* Select com as cores do projeto (Chrome/Edge novos; nos outros navegadores usa o padrão com as mesmas cores). */
+.site select,.site ::picker(select){appearance:base-select}
+.site select::picker-icon{color:var(--accent);transition:rotate .25s ease}
+.site select:open::picker-icon{rotate:180deg}
+.site ::picker(select){background:var(--bg-menu);border:1px solid var(--accent);border-radius:0;padding:.25rem;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.site select option{padding:.65rem .8rem;color:var(--ink);background:transparent;transition:background-color .2s ease,color .2s ease}
+.site select option:hover,.site select option:focus-visible{background:var(--accent);color:var(--bg)}
+.site select option:checked{color:var(--accent);font-weight:600}
+.site select option:checked:hover{color:var(--bg)}
+.site select option::checkmark{display:none}
+@media (max-width:420px){.site .top .menu-btn,.site .tema-btn{width:2.4rem;height:2.4rem}.site .top .direita{gap:.4rem}.site .top .logo-marca{--s:.62;gap:.4rem}.site .top .logo-txt i{letter-spacing:.14em}}
+@media (prefers-reduced-motion:reduce){.site select::picker-icon,.site select option{transition:none}}
+
+.site .tema{position:relative}
+.site .tema-menu{position:absolute;top:calc(100% + .5rem);right:0;min-width:9.5rem;margin:0;padding:.25rem;list-style:none;background:var(--bg-menu);border:1px solid var(--accent);box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:30}
+.site .tema-menu button{display:block;width:100%;padding:.65rem .8rem;border:0;background:transparent;color:var(--ink);font:500 .85rem var(--sans);text-align:left;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.site .tema-menu button:hover,.site .tema-menu button:focus-visible{background:var(--accent);color:var(--bg)}
+.site .tema-menu button.ativo{color:var(--accent);font-weight:700}
+.site .tema-menu button.ativo:hover{color:var(--bg)}
+@media (prefers-reduced-motion:reduce){.site .tema-menu button{transition:none}}
+/* Checkbox nas cores do projeto, claro e escuro. */
+.site .check input[type=checkbox]{appearance:none;-webkit-appearance:none;display:grid;place-content:center;padding:0;background:var(--bg-menu);border:1.5px solid var(--muted);border-radius:0;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+.site .check input[type=checkbox]::after{content:"";width:.6rem;height:.6rem;transform:scale(0);transition:transform .15s ease;background:var(--bg);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+.site .check input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.site .check input[type=checkbox]:checked::after{transform:scale(1)}
+.site .check input[type=checkbox]:hover{border-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.site .check input[type=checkbox],.site .check input[type=checkbox]::after{transition:none}}
+/* Logo pequena (admin, navbar do celular): traço mais grosso para não sumir. */
+.site .logo-marca.pequeno .logo-emb{stroke-width:2.6}
+.site .logo-marca.pequeno .logo-emb .thin{stroke-width:1.2;opacity:.8}
