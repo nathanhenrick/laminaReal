@@ -9,6 +9,7 @@ const rota = useRoute()
 // useState: o menu continua recolhido ao trocar de tela.
 const recolhido = useState('painel-recolhido', () => false)
 const aberto = ref(false)
+const demo = useRuntimeConfig().public.demoAdmin
 
 watch(() => rota.fullPath, () => (aberto.value = false))
 </script>
@@ -28,6 +29,7 @@ watch(() => rota.fullPath, () => (aberto.value = false))
     <AdminMenu :recolhido="recolhido" :aberto="aberto" @recolher="recolhido = !recolhido" @fechar="aberto = false" />
 
     <main class="conteudo">
+      <p v-if="demo" class="demo">Demonstração: você pode criar, editar e excluir à vontade. Nada é salvo de verdade nem muda o site.</p>
       <slot />
     </main>
   </div>
@@ -85,6 +87,18 @@ watch(() => rota.fullPath, () => (aberto.value = false))
     background-color 0.3s ease,
     color 0.3s ease,
     border-color 0.3s ease;
+}
+
+.demo {
+  max-width: 1100px;
+  margin: 0 auto 18px;
+  padding: 10px 18px;
+  border: 1px solid var(--ouro, #c9a45c);
+  border-radius: 8px;
+  background: rgba(201, 164, 92, 0.12);
+  color: var(--ouro, #c9a45c);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .conteudo {

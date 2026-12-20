@@ -1,6 +1,11 @@
 const apiBaseUrl = process.env.NUXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1'
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 const apiOrigin = new URL(apiBaseUrl).origin
+// Na Vercel sem o endereço da API, o painel vira demonstração (app/utils/admin-demo.ts).
+// Ao cadastrar NUXT_PUBLIC_API_BASE_URL lá e publicar de novo, volta o painel de verdade.
+const demoAdmin = process.env.NUXT_PUBLIC_DEMO_ADMIN
+  ? process.env.NUXT_PUBLIC_DEMO_ADMIN === 'true'
+  : !!process.env.VERCEL && !process.env.NUXT_PUBLIC_API_BASE_URL
 
 // Nuxt escreve o estado da página em um <script> inline, então script-src precisa de 'unsafe-inline'.
 // Todo o resto fica preso ao próprio site (fontes, three.js e AOS vêm empacotados, sem CDN).
@@ -27,7 +32,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // Privado: só o servidor lê. O navegador nunca recebe a URL da API nem o token.
     apiBaseUrl,
-    public: { siteUrl },
+    public: { siteUrl, demoAdmin },
   },
   app: {
     head: {
@@ -36,7 +41,10 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#0b0b0d' },
       ],
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' },
+        { rel: 'manifest', href: '/manifest.webmanifest' },
+      ],
     },
     // Sem pageTransition/layoutTransition: a troca é feita só pela View Transition, para não somar dois efeitos.
     pageTransition: false,

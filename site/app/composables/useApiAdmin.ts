@@ -7,8 +7,11 @@ interface Opcoes {
 /** Chamadas do painel, sempre pelo BFF. Sessão vencida volta para o login. */
 export function useApiAdmin() {
   const auth = useAuthStore()
+  const { demoAdmin } = useRuntimeConfig().public
 
   async function chamar<T>(rota: string, opcoes: Opcoes = {}): Promise<T> {
+    if (demoAdmin) return (await apiDemo(rota, opcoes.method, opcoes.body, opcoes.query)) as T
+
     try {
       return (await $fetch(`/bff/api/admin${rota}`, {
         ...opcoes,

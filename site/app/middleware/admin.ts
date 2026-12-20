@@ -1,4 +1,6 @@
 export default defineNuxtRouteMiddleware(async () => {
+  if (import.meta.server && useRuntimeConfig().public.demoAdmin) return
+
   const auth = useAuthStore()
   await auth.restaurar()
 
