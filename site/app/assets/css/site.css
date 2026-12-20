@@ -30,7 +30,7 @@ html.static .site #cena{position:absolute}
 .site .top[data-aberto] .menu-btn-barras i:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .site .top[data-aberto] .menu-btn-barras i:nth-child(2){opacity:0}
 .site .top[data-aberto] .menu-btn-barras i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media (max-width:820px){
+@media (max-width:1000px){
 .site .top{padding:.5rem var(--pad);background:var(--bg);border-bottom:1px solid var(--line);transition:background .3s ease}
 .site .top[data-aberto]{background:#17171b}
 .site .top{gap:1rem}
@@ -41,13 +41,13 @@ html.static .site #cena{position:absolute}
   visibility:hidden;opacity:0;clip-path:circle(0 at calc(100% - var(--pad) - 1.4rem) 0);
   transition:clip-path .45s cubic-bezier(.7,0,.2,1),opacity .25s ease,visibility 0s .45s}
 .site .menu-fundo{display:none}
-@media (max-width:820px){.site .menu-fundo{display:block;position:fixed;inset:0;z-index:19;background:rgba(11,11,13,.8);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+@media (max-width:1000px){.site .menu-fundo{display:block;position:fixed;inset:0;z-index:19;background:rgba(11,11,13,.8);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
 .site .menu-fundo[data-aberto]{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}}
 .site .top[data-aberto] nav{visibility:visible;opacity:1;clip-path:circle(150% at calc(100% - var(--pad) - 1.4rem) 0);transition:clip-path .5s cubic-bezier(.2,.7,.2,1),opacity .2s ease,visibility 0s}
 .site .top nav a{display:flex;align-items:center;min-height:3rem;border-bottom:1px solid var(--line)}
 .site .top nav .nav-cta{justify-content:center;margin-top:1rem;border-bottom:0}}
 @media (max-width:420px){.site .top .logo-marca{--s:.74;gap:.5rem}}
-@media (max-width:820px){.site .top .logo-txt i{font-size:max(.58rem,calc(.58rem*var(--s)));font-weight:600;letter-spacing:.2em}}
+@media (max-width:1000px){.site .top .logo-txt i{font-size:max(.58rem,calc(.58rem*var(--s)));font-weight:600;letter-spacing:.2em}}
 @media (prefers-reduced-motion:reduce){.site .menu-btn-barras i,.site .top,.site .top nav,.site .menu-fundo{transition:none!important}}
 .site .btn{display:inline-flex;align-items:center;justify-content:center;position:relative;min-height:3.25rem;padding:0 2.25rem;
   background:var(--red);color:#fff;border:1px solid var(--red);border-radius:0;font:600 .8rem/1 var(--sans);
