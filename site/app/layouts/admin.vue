@@ -9,13 +9,14 @@ const rota = useRoute()
 // useState: o menu continua recolhido ao trocar de tela.
 const recolhido = useState('painel-recolhido', () => false)
 const aberto = ref(false)
+const tema = useTema()
 const demo = useRuntimeConfig().public.demoAdmin
 
 watch(() => rota.fullPath, () => (aberto.value = false))
 </script>
 
 <template>
-  <div class="painel" :class="{ recolhido }" @keydown.esc="aberto = false">
+  <div class="painel" :class="{ recolhido }" :data-tema="tema" @keydown.esc="aberto = false">
     <IconesSprite />
     <div v-if="aberto" class="fundo" aria-hidden="true" @click="aberto = false" />
 
@@ -25,6 +26,8 @@ watch(() => rota.fullPath, () => (aberto.value = false))
       </button>
       <NuxtLink to="/" aria-label="Lâmina Real, ver o site"><span class="site"><LogoMarca pequeno sem-sub /></span></NuxtLink>
     </header>
+
+    <AdminTemaAlternar v-model="tema" class="tema-canto" />
 
     <AdminMenu :recolhido="recolhido" :aberto="aberto" @recolher="recolhido = !recolhido" @fechar="aberto = false" />
 
@@ -42,6 +45,21 @@ watch(() => rota.fullPath, () => (aberto.value = false))
 
 .painel.recolhido {
   --largura-menu: 86px;
+}
+
+.tema-canto {
+  position: fixed;
+  top: 8px;
+  right: 12px;
+  z-index: 1039;
+}
+
+@media (min-width: 1200px) {
+  .tema-canto {
+    top: 16px;
+    right: 24px;
+    z-index: 1030;
+  }
 }
 
 .fundo {
@@ -90,12 +108,11 @@ watch(() => rota.fullPath, () => (aberto.value = false))
 }
 
 .demo {
-  max-width: 1100px;
-  margin: 0 auto 18px;
+  margin: 0 0 18px;
   padding: 10px 18px;
   border: 1px solid var(--ouro, #c9a45c);
   border-radius: 8px;
-  background: rgba(201, 164, 92, 0.12);
+  background: var(--ouro-suave);
   color: var(--ouro, #c9a45c);
   font-size: 13px;
   font-weight: 600;

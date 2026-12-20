@@ -65,13 +65,13 @@ const mudar = (campo: string, evento: Event) =>
 .alternar.aberto,
 .alternar:hover {
   background: var(--ouro);
-  color: #0b0b0d;
+  color: var(--sobre-ouro);
 }
 
 .contagem {
   min-width: 20px;
   border-radius: 999px;
-  background: #0b0b0d;
+  background: var(--fundo);
   color: var(--ouro);
   font-size: 12px;
   line-height: 20px;

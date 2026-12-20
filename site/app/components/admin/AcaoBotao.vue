@@ -78,7 +78,7 @@ onBeforeUnmount(() => {
   padding: 6px 10px;
   border-radius: 6px;
   background: var(--tinta);
-  color: #0b0b0d;
+  color: var(--fundo);
   font-size: 12px;
   line-height: 1;
   white-space: nowrap;

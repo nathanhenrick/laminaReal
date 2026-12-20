@@ -184,7 +184,7 @@ legend {
 }
 
 .cancelar:hover {
-  background: rgba(242, 234, 216, 0.06);
+  background: var(--realce);
 }
 
 .esqueleto-rotulo {

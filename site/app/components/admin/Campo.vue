@@ -113,7 +113,7 @@ textarea {
 }
 
 select option {
-  background: #16120f;
+  background: var(--superficie);
   color: var(--tinta);
 }
 

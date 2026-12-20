@@ -93,7 +93,7 @@ th {
 }
 
 tbody tr:nth-child(odd) {
-  background: rgba(242, 234, 216, 0.03);
+  background: var(--realce);
 }
 
 tbody tr:hover {

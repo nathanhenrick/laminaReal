@@ -5,25 +5,35 @@ html:has(.painel) {
 }
 
 .painel {
-  --fundo: #0b0b0d;
-  --superficie: #141417;
-  --superficie-2: #1b1b1f;
-  --menu-fundo: #070708;
-  --tinta: #f2ead8;
-  --suave: #b4ac9c;
-  --ouro: #c9a45c;
-  --ouro-hi: #ddb96f;
-  --ouro-suave: rgba(201, 164, 92, 0.14);
+  --fundo: light-dark(#f3f0e8, #0b0b0d);
+  --superficie: light-dark(#ffffff, #141417);
+  --superficie-2: light-dark(#f0ece1, #1b1b1f);
+  --menu-fundo: light-dark(#e9e4d6, #070708);
+  --tinta: light-dark(#1c1912, #f2ead8);
+  --suave: light-dark(#6a6352, #b4ac9c);
+  --ouro: light-dark(#8a6716, #c9a45c);
+  --ouro-hi: light-dark(#6f5210, #ddb96f);
+  --ouro-suave: light-dark(rgba(138, 103, 22, 0.14), rgba(201, 164, 92, 0.14));
+  --sobre-ouro: light-dark(#ffffff, #0b0b0d);
   --vermelho: #b3202a;
-  --linha: rgba(242, 234, 216, 0.14);
-  --linha-forte: rgba(242, 234, 216, 0.32);
-  --erro: #ff8a8f;
+  --linha: light-dark(rgba(28, 25, 18, 0.14), rgba(242, 234, 216, 0.14));
+  --linha-forte: light-dark(rgba(28, 25, 18, 0.34), rgba(242, 234, 216, 0.32));
+  --realce: light-dark(rgba(28, 25, 18, 0.05), rgba(242, 234, 216, 0.06));
+  --erro: light-dark(#b3202a, #ff8a8f);
 
   min-height: 100vh;
   background: var(--fundo);
   color: var(--tinta);
   font-family: var(--sans);
   font-size: 16px;
+  color-scheme: light dark;
+}
+
+.painel[data-tema='claro'] {
+  color-scheme: light;
+}
+
+.painel[data-tema='escuro'] {
   color-scheme: dark;
 }
 
@@ -52,7 +62,7 @@ html:has(.painel) {
   border: 1px solid var(--ouro);
   border-radius: 8px;
   background: var(--ouro);
-  color: #0b0b0d;
+  color: var(--sobre-ouro);
   font: 600 14px/1.2 var(--sans);
   white-space: nowrap;
   text-decoration: none;
@@ -77,15 +87,15 @@ html:has(.painel) {
 
 @media (hover: hover) {
   .painel-botao:hover:not(:disabled) {
-    background: #ddb96f;
-    border-color: #ddb96f;
-    color: #0b0b0d;
+    background: var(--ouro-hi);
+    border-color: var(--ouro-hi);
+    color: var(--sobre-ouro);
   }
 
   .painel-botao--contorno:hover:not(:disabled) {
     background: var(--ouro);
     border-color: var(--ouro);
-    color: #0b0b0d;
+    color: var(--sobre-ouro);
   }
 
   .painel-botao--perigo:hover:not(:disabled) {

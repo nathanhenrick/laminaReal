@@ -219,14 +219,14 @@ nav {
 @media (hover: hover) {
   .menu:not(.recolhido) .item:hover:not(.atual) {
     padding-left: 16px;
-    background: rgba(242, 234, 216, 0.07);
+    background: var(--realce);
     color: var(--tinta);
   }
 }
 
 @media (hover: hover) {
   .menu.recolhido .item:hover:not(.atual) {
-    background: rgba(242, 234, 216, 0.07);
+    background: var(--realce);
     color: var(--tinta);
   }
 }

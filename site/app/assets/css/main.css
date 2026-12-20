@@ -1,13 +1,17 @@
 :root {
-  --bg: #0b0b0d;
-  --ink: #f2ead8;
-  --muted: #a8a091;
-  --line: rgba(242, 234, 216, 0.16);
-  --accent: #c9a45c;
-  --accent-hi: #ddb96f;
+  --bg: light-dark(#f6f3ec, #0b0b0d);
+  --bg-menu: light-dark(#ffffff, #17171b);
+  --bg-rodape: light-dark(#ebe6d9, #070708);
+  --ink: light-dark(#1c1912, #f2ead8);
+  --muted: light-dark(#625b4b, #a8a091);
+  --line: light-dark(rgba(28, 25, 18, 0.16), rgba(242, 234, 216, 0.16));
+  --accent: light-dark(#8a6716, #c9a45c);
+  --accent-hi: light-dark(#6f5210, #ddb96f);
   --red: #b3202a;
   --red-hi: #cb2c37;
-  --navy: #0f1a2e;
+  --navy: light-dark(#e3e8f1, #0f1a2e);
+  --realce: light-dark(rgba(138, 103, 22, 0.08), rgba(201, 164, 92, 0.07));
+  color-scheme: light dark;
   --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --pad: clamp(1.25rem, 5vw, 4.5rem);
@@ -21,6 +25,14 @@
 
 * {
   margin: 0;
+}
+
+html[data-tema='claro'] {
+  color-scheme: light;
+}
+
+html[data-tema='escuro'] {
+  color-scheme: dark;
 }
 
 html {
