@@ -80,9 +80,15 @@ html:has(.painel) {
 }
 
 .painel-botao--perigo {
-  border-color: var(--vermelho);
-  background: transparent;
-  color: var(--erro);
+  border-color: #b3202a;
+  background: #b3202a;
+  color: #fff;
+}
+
+.painel-botao--verde {
+  border-color: #1f8a4c;
+  background: #1f8a4c;
+  color: #fff;
 }
 
 @media (hover: hover) {
@@ -99,8 +105,14 @@ html:has(.painel) {
   }
 
   .painel-botao--perigo:hover:not(:disabled) {
-    background: var(--vermelho);
-    border-color: var(--vermelho);
+    background: #8f1820;
+    border-color: #8f1820;
+    color: #fff;
+  }
+
+  .painel-botao--verde:hover:not(:disabled) {
+    background: #166a3a;
+    border-color: #166a3a;
     color: #fff;
   }
 }

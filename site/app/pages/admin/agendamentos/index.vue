@@ -103,7 +103,7 @@ onMounted(carregar)
         @limpar="limpar"
       >
         <template #acoes="{ linha }">
-          <a class="painel-botao painel-botao--contorno zap" :href="linkWhatsapp(linha)" target="_blank" rel="noopener noreferrer" :aria-label="`Chamar ${linha.nome} no WhatsApp`" title="Chamar no WhatsApp">
+          <a class="painel-botao painel-botao--verde zap" :href="linkWhatsapp(linha)" target="_blank" rel="noopener noreferrer" :aria-label="`Chamar ${linha.nome} no WhatsApp`" title="Chamar no WhatsApp">
             <i class="bi bi-whatsapp" aria-hidden="true" />
           </a>
           <AdminAcaoBotao v-if="linha.status !== 'confirmado'" icone="bi-check-lg" :rotulo="`Confirmar ${linha.nome}`" @acao="mudar(linha, 'confirmado')" />

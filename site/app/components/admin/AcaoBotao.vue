@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Botão só com ícone. No toque, segurar mostra o nome da ação sem executar. */
-const props = defineProps<{ icone: string; rotulo: string; para?: string; perigo?: boolean }>()
+const props = defineProps<{ icone: string; rotulo: string; para?: string; perigo?: boolean; verde?: boolean }>()
 const emit = defineEmits<{ acao: [] }>()
 
 const dica = ref(false)
@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
     <button
       type="button"
       class="painel-botao botao"
-      :class="{ 'painel-botao--contorno': !perigo, 'painel-botao--perigo': perigo }"
+      :class="{ 'painel-botao--perigo': perigo, 'painel-botao--verde': verde }"
       :aria-label="rotulo"
       :title="rotulo"
       @click="clicar"
