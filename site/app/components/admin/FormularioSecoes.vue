@@ -144,8 +144,7 @@ function ir(id: string) {
 
 <style scoped>
 .folhas {
-  max-width: 1100px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .topo {
@@ -164,8 +163,8 @@ function ir(id: string) {
 
 .layout {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 56px;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 32px;
   align-items: start;
 }
 
@@ -200,7 +199,7 @@ function ir(id: string) {
 
 .indice button:hover {
   color: var(--tinta);
-  background: rgba(242, 234, 216, 0.04);
+  background: var(--realce);
 }
 
 .indice button.atual {
@@ -223,14 +222,12 @@ function ir(id: string) {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
-  padding: 0 0 48px;
-  margin-bottom: 48px;
-  border-bottom: 1px solid var(--linha);
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: var(--superficie);
   scroll-margin-top: 24px;
-}
-
-.bloco:last-child {
-  border-bottom: 0;
 }
 
 .cabeca {
@@ -262,7 +259,7 @@ function ir(id: string) {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: start;
-  gap: 28px 24px;
+  gap: 16px;
 }
 
 .grade > * {
@@ -276,48 +273,6 @@ function ir(id: string) {
   margin-bottom: 48px;
 }
 
-/* Campos "escritos direto na página": só uma linha embaixo, sem caixa. */
-.blocos :deep(.rotulo) {
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  color: var(--ouro);
-}
-
-.blocos :deep(input:not([type='checkbox'], [type='file'])),
-.blocos :deep(select),
-.blocos :deep(textarea) {
-  padding: 10px 0;
-  border: 0;
-  border-bottom: 1px solid var(--linha-forte);
-  border-radius: 0;
-  background: transparent;
-  font-size: 17px;
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.blocos :deep(input.com-icone-sem),
-.blocos :deep(.com-icone i + input) {
-  padding-left: 28px;
-}
-
-.blocos :deep(.com-icone i) {
-  left: 0;
-}
-
-.blocos :deep(input:not([type='checkbox'], [type='file']):focus),
-.blocos :deep(select:focus),
-.blocos :deep(textarea:focus) {
-  border-bottom-color: var(--ouro);
-  box-shadow: 0 1px 0 var(--ouro);
-}
-
-.blocos :deep(textarea) {
-  min-height: 96px;
-  line-height: 1.6;
-}
-
 .barra {
   position: sticky;
   bottom: 16px;
@@ -329,7 +284,7 @@ function ir(id: string) {
   margin-top: 8px;
   padding: 12px 16px;
   border: 1px solid var(--linha-forte);
-  background: rgba(20, 20, 23, 0.92);
+  background: color-mix(in srgb, var(--superficie) 92%, transparent);
   backdrop-filter: blur(8px);
 }
 
@@ -383,10 +338,7 @@ function ir(id: string) {
 
 @media (prefers-reduced-motion: reduce) {
   .indice button,
-  .estado,
-  .blocos :deep(input),
-  .blocos :deep(select),
-  .blocos :deep(textarea) {
+  .estado {
     transition: none;
   }
 }
