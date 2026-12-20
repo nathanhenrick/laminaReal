@@ -312,3 +312,5 @@ html.tools3d .site .item:hover .ico,html.tools3d .site .item:focus-visible .ico{
 /* Logo pequena (admin, navbar do celular): traço mais grosso para não sumir. */
 .site .logo-marca.pequeno .logo-emb{stroke-width:2.6}
 .site .logo-marca.pequeno .logo-emb .thin{stroke-width:1.2;opacity:.8}
+/* Celular: a textura de ruído fixa sobre a tela pesa na rolagem. */
+@media (pointer:coarse),(max-width:820px){.site .grain{display:none}}
