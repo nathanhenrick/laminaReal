@@ -24,11 +24,11 @@ export async function iniciarCena(): Promise<() => void> {
   let renderer;
   // Celular: menos pixels e sem sombra suave/antialias, para a rolagem não travar.
   const movel = matchMedia('(pointer: coarse)').matches || innerWidth < 820;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !movel, alpha: true, powerPreference: 'high-performance' }); }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) { root.classList.add('no-gl', 'static'); canvas.remove(); return () => {}; }
   renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(Math.min(devicePixelRatio, movel ? .85 : 2));
-  renderer.shadowMap.enabled = !movel;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, movel ? 1.75 : 2));
+  renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -58,9 +58,9 @@ export async function iniciarCena(): Promise<() => void> {
     const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); return t;
   }
   const gr = grain(256, 3), brush = grain(256, 2);
-  const leather = new THREE.MeshPhysicalMaterial({ color: 0x2a1710, roughness: 0.46, metalness: 0.02, bumpMap: gr, bumpScale: 1.2, clearcoat: movel ? 0 : 0.35, clearcoatRoughness: 0.4, sheen: movel ? 0 : 0.6, sheenColor: new THREE.Color(0x6a432a), sheenRoughness: 0.5 });
+  const leather = new THREE.MeshPhysicalMaterial({ color: 0x2a1710, roughness: 0.46, metalness: 0.02, bumpMap: gr, bumpScale: 1.2, clearcoat: 0.35, clearcoatRoughness: 0.4, sheen: 0.6, sheenColor: new THREE.Color(0x6a432a), sheenRoughness: 0.5 });
   const chrome = new THREE.MeshPhysicalMaterial({ color: 0xe6e3dc, roughness: 0.12, metalness: 1 });
-  const metal = new THREE.MeshPhysicalMaterial({ color: 0xbdb9b0, roughness: 0.36, metalness: 1, anisotropy: movel ? 0 : 0.6, bumpMap: movel ? null : brush, bumpScale: .15 });
+  const metal = new THREE.MeshPhysicalMaterial({ color: 0xbdb9b0, roughness: 0.36, metalness: 1, anisotropy: 0.6, bumpMap: brush, bumpScale: .15 });
   const rubber = new THREE.MeshStandardMaterial({ color: 0x0c0a09, roughness: 0.8 });
   const floorMat = new THREE.MeshStandardMaterial({ color: 0x140f0b, roughness: 0.85, metalness: 0 });
   const mats = [leather, chrome, metal];
@@ -153,7 +153,7 @@ export async function iniciarCena(): Promise<() => void> {
     pg.beginPath(); pg.moveTo(0, y); pg.lineTo(128, y + 2 * band); pg.lineTo(128, y + 3 * band); pg.lineTo(0, y + band); pg.closePath(); pg.fill();
   }
   const poleTex = new THREE.CanvasTexture(pc); poleTex.wrapS = poleTex.wrapT = THREE.RepeatWrapping; poleTex.repeat.set(1, 2); poleTex.colorSpace = THREE.SRGBColorSpace;
-  const poleMat = new THREE.MeshPhysicalMaterial({ map: poleTex, roughness: .22, metalness: 0, clearcoat: movel ? 0 : 1, clearcoatRoughness: .08 });
+  const poleMat = new THREE.MeshPhysicalMaterial({ map: poleTex, roughness: .22, metalness: 0, clearcoat: 1, clearcoatRoughness: .08 });
   mats.push(poleMat);
   const pole = new THREE.Group(); pole.position.set(1.05, 1.75, -1.42);
   pole.add(at(cyl(.1, .1, 1.0, poleMat, 48), 0, 0, 0));
@@ -180,7 +180,7 @@ export async function iniciarCena(): Promise<() => void> {
   scene.add(new THREE.AmbientLight(0xffe2c0, 0.04));
   const spot = new THREE.SpotLight(0xffd6a0, 0, 0, 0.2, 0.65, 2);
   spot.position.set(1.6, 6.2, 2.4); spot.target.position.set(0, .7, 0);
-  spot.castShadow = !movel; spot.shadow.mapSize.set(movel ? 512 : 1024, movel ? 512 : 1024); spot.shadow.bias = -0.0004; spot.shadow.radius = 5;
+  spot.castShadow = true; spot.shadow.mapSize.set(movel ? 512 : 1024, movel ? 512 : 1024); spot.shadow.bias = -0.0004; spot.shadow.radius = 5;
   scene.add(spot, spot.target);
   const rim = new THREE.PointLight(0x5a82c8, 22, 0, 2); rim.position.set(-2.4, 2.2, -2.2); scene.add(rim);
 
@@ -264,9 +264,19 @@ export async function iniciarCena(): Promise<() => void> {
   const aoCarregar = () => { measure(); dirty = true; };
   addEventListener('load', aoCarregar);
   measure();
-  let ultimoQuadro = 0;
+  let ultimoQuadro = 0, somaQuadros = 0, nQuadros = 0;
   function frame(agora = 0) {
-    if (movel && agora - ultimoQuadro < 33) { if (!parado) raf = requestAnimationFrame(frame); return; }
+    // Resolução adaptativa: começa nítida e só baixa (até 1x) se o aparelho não acompanhar.
+    if (movel && ultimoQuadro) {
+      const dt = agora - ultimoQuadro;
+      if (dt < 120) { somaQuadros += dt; nQuadros++; }
+      if (nQuadros >= 40) {
+        const media = somaQuadros / nQuadros;
+        somaQuadros = 0; nQuadros = 0;
+        const pr = renderer.getPixelRatio();
+        if (media > 26 && pr > 1) { renderer.setPixelRatio(Math.max(1, pr - .25)); measure(); dirty = true; }
+      }
+    }
     ultimoQuadro = agora;
     const y = scrollY;
     if (y > secEnd + 40) { canvas.style.visibility = 'hidden'; }
