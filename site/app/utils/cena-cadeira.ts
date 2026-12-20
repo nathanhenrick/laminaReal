@@ -22,11 +22,13 @@ export async function iniciarCena(): Promise<() => void> {
 
 
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+  // Celular: menos pixels e sem sombra suave/antialias, para a rolagem não travar.
+  const movel = matchMedia('(pointer: coarse)').matches || innerWidth < 820;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !movel, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) { root.classList.add('no-gl', 'static'); canvas.remove(); return () => {}; }
   renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, movel ? 1 : 2));
+  renderer.shadowMap.enabled = !movel;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -178,7 +180,7 @@ export async function iniciarCena(): Promise<() => void> {
   scene.add(new THREE.AmbientLight(0xffe2c0, 0.04));
   const spot = new THREE.SpotLight(0xffd6a0, 0, 0, 0.2, 0.65, 2);
   spot.position.set(1.6, 6.2, 2.4); spot.target.position.set(0, .7, 0);
-  spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.bias = -0.0004; spot.shadow.radius = 5;
+  spot.castShadow = true; spot.shadow.mapSize.set(movel ? 512 : 1024, movel ? 512 : 1024); spot.shadow.bias = -0.0004; spot.shadow.radius = 5;
   scene.add(spot, spot.target);
   const rim = new THREE.PointLight(0x5a82c8, 22, 0, 2); rim.position.set(-2.4, 2.2, -2.2); scene.add(rim);
 
@@ -250,9 +252,17 @@ export async function iniciarCena(): Promise<() => void> {
   }
 
   let curP = -1, curH = -1, dirty = true, raf = 0, parado = false;
-  const aoRedimensionar = () => { measure(); dirty = true; };
+  let largAntes = innerWidth, altAntes = innerHeight, quadro = 0;
+  const aoRedimensionar = () => {
+    // A barra de endereço do celular aparece e some ao rolar e dispara "resize": não refaz a cena por isso.
+    if (innerWidth === largAntes && Math.abs(innerHeight - altAntes) < 200) return;
+    largAntes = innerWidth; altAntes = innerHeight;
+    cancelAnimationFrame(quadro);
+    quadro = requestAnimationFrame(() => { measure(); dirty = true; });
+  };
   addEventListener('resize', aoRedimensionar);
-  addEventListener('load', aoRedimensionar);
+  const aoCarregar = () => { measure(); dirty = true; };
+  addEventListener('load', aoCarregar);
   measure();
   function frame() {
     const y = scrollY;
@@ -270,5 +280,5 @@ export async function iniciarCena(): Promise<() => void> {
     if (!parado) raf = requestAnimationFrame(frame);
   }
   frame();
-  return () => { parado = true; cancelAnimationFrame(raf); removeEventListener('resize', aoRedimensionar); removeEventListener('load', aoRedimensionar); limpar(); };
+  return () => { parado = true; cancelAnimationFrame(raf); removeEventListener('resize', aoRedimensionar); removeEventListener('load', aoCarregar); limpar(); };
 }
