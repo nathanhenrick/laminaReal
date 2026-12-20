@@ -41,7 +41,7 @@ html:has(.painel) {
   box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.35);
 }
 
-/* Botões */
+/* Botões: o hover troca o fundo (sem mover o botão, para não tremer sob o cursor). */
 .painel-botao {
   display: inline-flex;
   align-items: center;
@@ -58,11 +58,10 @@ html:has(.painel) {
   text-decoration: none;
   cursor: pointer;
   transition:
-    translate 0.3s ease,
-    box-shadow 0.3s ease,
-    background-color 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease;
+    background-color 0.2s ease-out,
+    color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    transform 0.12s ease-out;
 }
 
 .painel-botao--contorno {
@@ -78,8 +77,40 @@ html:has(.painel) {
 
 @media (hover: hover) {
   .painel-botao:hover:not(:disabled) {
-    translate: 0 -2px;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45);
+    background: #ddb96f;
+    border-color: #ddb96f;
+    color: #0b0b0d;
+  }
+
+  .painel-botao--contorno:hover:not(:disabled) {
+    background: var(--ouro);
+    border-color: var(--ouro);
+    color: #0b0b0d;
+  }
+
+  .painel-botao--perigo:hover:not(:disabled) {
+    background: var(--vermelho);
+    border-color: var(--vermelho);
+    color: #fff;
+  }
+}
+
+.painel-botao:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.painel-botao:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .painel-botao {
+    transition: none;
+  }
+
+  .painel-botao:active:not(:disabled) {
+    transform: none;
   }
 }
 
@@ -103,19 +134,20 @@ html:has(.painel) {
   font-weight: 600;
 }
 
+/* Cores sólidas com texto branco (contraste AA). */
 .painel .etiqueta--sim {
-  background: #1f3d2a;
-  color: #9be3b0;
+  background: #1f7a43;
+  color: #fff;
 }
 
 .painel .etiqueta--nao {
-  background: #4a1b20;
-  color: #ffb3b8;
+  background: #b3202a;
+  color: #fff;
 }
 
 .painel .etiqueta--pendente {
-  background: #4a3a14;
-  color: #f2d27a;
+  background: #96600f;
+  color: #fff;
 }
 
 /* Aviso de confirmação (fica fora de .painel) */
