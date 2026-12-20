@@ -1,0 +1,10 @@
+{
+  "name": "Lâmina Real Barbearia",
+  "short_name": "Lâmina Real",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b0b0d",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
