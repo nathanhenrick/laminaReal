@@ -1,9 +1,9 @@
 <script setup lang="ts">
-// Mesmo desenho do login da Pirituba: imagem de um lado, formulário do outro.
 definePageMeta({ layout: false })
 useHead({ title: 'Lâmina Real | Entrar', meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
 
 const auth = useAuthStore()
+const demo = useRuntimeConfig().public.demoAdmin
 const email = ref('')
 const senha = ref('')
 const erro = ref('')
@@ -39,22 +39,20 @@ async function entrar() {
 <template>
   <div class="entrada">
     <IconesSprite />
-    <aside class="visual" aria-hidden="true">
-      <img src="/img/parzival-dumble.jpg" alt="" width="800" height="1000">
-      <div class="veu">
-        <span class="selo">SISTEMA DE GESTÃO</span>
-        <p class="marca">Lâmina Real</p>
-        <p class="descricao">Acesso exclusivo para administradores<br>do site da Lâmina Real.</p>
-      </div>
-    </aside>
-
     <main class="lado">
       <div class="miolo">
+        <span class="faixa" aria-hidden="true" />
         <div class="topo-form">
-          <NuxtLink to="/" class="logo" aria-label="Lâmina Real, ir para a página inicial"><span class="site"><LogoMarca /></span></NuxtLink>
+          <NuxtLink to="/" class="logo" aria-label="Lâmina Real, ir para a página inicial"><span class="site"><LogoMarca empilhada /></span></NuxtLink>
+          <p class="selo">Painel administrativo</p>
           <h1>Bem-vindo de volta</h1>
-          <p>Entre com suas credenciais para acessar o painel de administração.</p>
+          <p v-if="!demo">Entre com suas credenciais para acessar o painel de administração.</p>
         </div>
+
+        <p v-if="demo" class="demo-aviso" role="note">
+          <strong>Modo demonstração</strong>
+          Entre com qualquer e-mail e qualquer senha. Não há servidor: nada é salvo de verdade e o site não muda.
+        </p>
 
         <form novalidate @submit.prevent="entrar">
           <div class="grupo" :class="{ invalido: enviado && !email.trim() }">
@@ -118,58 +116,10 @@ async function entrar() {
   grid-template-columns: 1fr;
   min-height: 100vh;
   min-height: 100svh;
-  background: var(--bg);
+  background: radial-gradient(60rem 36rem at 50% -8%, rgba(201, 164, 92, 0.14), transparent 65%), var(--bg);
   color: var(--ink);
   font-family: var(--sans);
   color-scheme: dark;
-}
-
-.visual {
-  display: none;
-  position: relative;
-  overflow: hidden;
-  background: #070708;
-}
-
-.visual img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  opacity: 0.5;
-}
-
-.veu {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 40px;
-  background: linear-gradient(to top, rgba(7, 7, 8, 0.92), rgba(7, 7, 8, 0.2) 60%, transparent);
-}
-
-.selo {
-  padding: 5px 14px;
-  border: 1px solid rgba(201, 164, 92, 0.6);
-  border-radius: 999px;
-  color: var(--ouro);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
-
-.marca {
-  font: 700 28px/1.2 var(--serif);
-}
-
-.descricao {
-  font-size: 14px;
-  color: var(--suave);
 }
 
 .lado {
@@ -180,25 +130,66 @@ async function entrar() {
 }
 
 .miolo {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
+  padding: 48px 32px 32px;
+  overflow: hidden;
+  border: 1px solid var(--linha-forte);
+  background: #101013;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+/* Faixa de poste de barbeiro no topo do cartão. */
+.faixa {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  background: repeating-linear-gradient(135deg, #b3202a 0 10px, #f2ead8 10px 20px, #1f4fa3 20px 30px, #f2ead8 30px 40px);
+}
+
+.demo-aviso {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--ouro);
+  background: rgba(201, 164, 92, 0.1);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.demo-aviso strong {
+  color: var(--ouro);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.selo {
+  margin-top: 28px;
+  color: var(--ouro);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
 }
 
 .topo-form {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   text-align: center;
 }
 
 .logo {
   display: block;
-  margin-bottom: 10px;
-  border-radius: 8px;
+  margin-bottom: 8px;
+  border-radius: 0;
   text-decoration: none;
   color: var(--ink);
 }
@@ -234,7 +225,7 @@ label {
   display: flex;
   align-items: center;
   border: 1.5px solid var(--linha-forte);
-  border-radius: 8px;
+  border-radius: 0;
   background: #141417;
   transition: border-color 0.2s ease;
 }
@@ -265,6 +256,12 @@ input:focus-visible {
   outline: none;
 }
 
+/* O olho do navegador (Edge, Firefox e derivados) duplicaria o nosso. */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
 .olho {
   display: flex;
   align-items: center;
@@ -272,7 +269,7 @@ input:focus-visible {
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 0;
   background: none;
   color: var(--suave);
   cursor: pointer;
@@ -299,7 +296,7 @@ input:focus-visible {
 .alerta {
   padding: 10px 14px;
   border: 1px solid rgba(255, 138, 143, 0.45);
-  border-radius: 8px;
+  border-radius: 0;
   background: rgba(179, 32, 42, 0.14);
   font-size: 14px;
   color: #ff8a8f;
@@ -308,7 +305,7 @@ input:focus-visible {
 .enviar {
   min-height: 44px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--ouro);
   color: #0b0b0d;
   font: 700 14px/1 var(--sans);
@@ -338,16 +335,6 @@ input:focus-visible {
 
   .enviar:hover:not(:disabled) {
     background: #ddb96f;
-  }
-}
-
-@media (min-width: 900px) {
-  .entrada {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .visual {
-    display: block;
   }
 }
 </style>
