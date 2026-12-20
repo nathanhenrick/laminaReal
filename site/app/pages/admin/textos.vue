@@ -44,5 +44,5 @@ async function salvar() {
 </script>
 
 <template>
-  <AdminFormulario v-model="valores" titulo="Textos do site" :campos="CAMPOS_TEXTOS" :erros="erros" :salvando="salvando" :carregando="!carregado" @salvar="salvar" />
+  <AdminFormularioSecoes v-model="valores" titulo="Textos do site" subtitulo="Os textos que aparecem no site, seção por seção." :campos="CAMPOS_TEXTOS" :erros="erros" :salvando="salvando" :carregando="!carregado" @salvar="salvar" />
 </template>
