@@ -1,0 +1,155 @@
+/* Painel no mesmo desenho do painel da Pirituba, com a paleta da Lâmina Real.
+   Tudo preso em .painel: este arquivo continua carregado depois de voltar ao site. */
+html:has(.painel) {
+  background: var(--bg);
+}
+
+.painel {
+  --fundo: #0b0b0d;
+  --superficie: #141417;
+  --superficie-2: #1b1b1f;
+  --menu-fundo: #070708;
+  --tinta: #f2ead8;
+  --suave: #b4ac9c;
+  --ouro: #c9a45c;
+  --ouro-hi: #ddb96f;
+  --ouro-suave: rgba(201, 164, 92, 0.14);
+  --vermelho: #b3202a;
+  --linha: rgba(242, 234, 216, 0.14);
+  --linha-forte: rgba(242, 234, 216, 0.32);
+  --erro: #ff8a8f;
+
+  min-height: 100vh;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+.painel h1,
+.painel h2 {
+  font-family: var(--serif);
+}
+
+/* Cartão */
+.painel-cartao {
+  padding: 16px;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--superficie);
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Botões */
+.painel-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 4px 18px;
+  border: 1px solid var(--ouro);
+  border-radius: 8px;
+  background: var(--ouro);
+  color: #0b0b0d;
+  font: 600 14px/1.2 var(--sans);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    translate 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.painel-botao--contorno {
+  background: transparent;
+  color: var(--ouro);
+}
+
+.painel-botao--perigo {
+  border-color: var(--vermelho);
+  background: transparent;
+  color: var(--erro);
+}
+
+@media (hover: hover) {
+  .painel-botao:hover:not(:disabled) {
+    translate: 0 -2px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.painel-botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Botão em loading: continua do mesmo tamanho e na mesma cor, só os dentes aparecem */
+.painel-botao.is-loading:disabled {
+  opacity: 1;
+  cursor: progress;
+}
+
+/* Etiquetas */
+.painel .etiqueta {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.painel .etiqueta--sim {
+  background: #1f3d2a;
+  color: #9be3b0;
+}
+
+.painel .etiqueta--nao {
+  background: #4a1b20;
+  color: #ffb3b8;
+}
+
+.painel .etiqueta--pendente {
+  background: #4a3a14;
+  color: #f2d27a;
+}
+
+/* Aviso de confirmação (fica fora de .painel) */
+.swal2-popup.painel-alerta {
+  overflow: hidden;
+  border: 1px solid rgba(242, 234, 216, 0.2);
+  border-radius: 12px;
+  background: #141417;
+  color: #f2ead8;
+  font-family: var(--sans);
+}
+
+.painel-alerta .swal2-title,
+.painel-alerta .swal2-html-container {
+  color: #f2ead8;
+  font-family: var(--serif);
+}
+
+.painel-alerta .swal2-actions {
+  flex-direction: row-reverse;
+  gap: 8px;
+}
+
+.painel-alerta .swal2-actions button {
+  padding: 6px 20px;
+  border: 1px solid #c9a45c;
+  border-radius: 6px;
+  background: #c9a45c;
+  color: #0b0b0d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.painel-alerta .swal2-actions button.swal2-cancel {
+  background: transparent;
+  color: #c9a45c;
+}

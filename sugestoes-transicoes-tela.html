@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transições de tela | Lâmina Real</title>
+<meta name="claude:search" content="Galeria de 12 transições entre telas para o site da Lâmina Real, uma barbearia. Cada card tem um botão que troca de tela para você ver o movimento: fades, cortinas, círculo, empurrar, zoom e outras. Visual escuro com dourado e vermelho. Também chamada de page transitions ou View Transitions.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0b0b0d;color:#f2ead8;font:15px/1.5 system-ui,sans-serif;padding:28px 20px 60px}
+h1{font:700 34px Georgia,serif}
+.sub{color:#a9a395;margin:6px 0 26px;max-width:46rem}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.op h2{font-size:16px}
+.op p{color:#a9a395;font-size:13px;margin:2px 0 10px}
+.tela{position:relative;height:300px;overflow:hidden;background:#0b0b0d;border:1px solid #2a2620;isolation:isolate}
+.pg{position:absolute;inset:0;padding:60px 22px 22px;visibility:hidden}
+.pg.on{visibility:visible}
+.pg.a{background:#0b0b0d}
+.pg.b{background:#14151c}
+.pg em{display:block;font:italic 500 13px system-ui;letter-spacing:.2em;text-transform:uppercase;color:#c9a45c;font-style:normal;margin-bottom:10px}
+.pg b{display:block;font:800 40px/1.05 Georgia,serif}
+.pg i{display:block;font:italic 500 40px/1.05 Georgia,serif;color:#c9a45c}
+.pg small{display:block;margin-top:14px;max-width:230px;color:#a9a395}
+.nav{position:absolute;z-index:20;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center}
+.nav span{background:#0b0b0d;border:1px solid #2a2620;padding:6px 12px;font-size:12px;color:#a9a395}
+.nav button{background:#b3202c;color:#fff;border:0;padding:9px 16px;font:600 12px system-ui;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.capa{position:absolute;z-index:10;pointer-events:none;display:none}
+</style>
+</head>
+<body>
+<h1>Transições de tela</h1>
+<p class="sub">Clica em "Trocar de tela" em cada uma e me responde só o número. O cabeçalho fica parado em todas. No Nuxt, cada uma vira CSS em <code>::view-transition-old(root)</code> e <code>::view-transition-new(root)</code>, com <code>experimental.viewTransition</code> ligado.</p>
+<div class="grade" id="g"></div>
+<script>
+const E='cubic-bezier(.7,0,.2,1)'
+const P=(t,i,k)=>`<em>${k}</em><b>${t}</b><i>${i}</i><small>Tesoura, navalha e tempo de sobra.</small>`
+const run=(el,kf,d,o={})=>el.animate(kf,{duration:d,easing:E,fill:'both',...o}).finished
+const clip=(a,b,d=900)=>(de,para)=>run(para,[{clipPath:a},{clipPath:b}],d)
+async function cobrir(de,para,troca,c,estilo,entra,sai,d=600){
+  Object.assign(c.style,{display:'block',inset:'0',background:'#b3202c'},estilo)
+  await run(c,entra,d);troca();await run(c,sai,d)
+  c.style.display='none';c.getAnimations().forEach(x=>x.cancel())
+}
+const COBERTA=[3,4,8,11]
+const ops=[
+['Fade suave','Uma some, a outra aparece. A mais discreta.',(d,p)=>run(p,[{opacity:0},{opacity:1}],650)],
+['Subir com fade','Entra vinda de baixo, poucos pixels.',(d,p)=>run(p,[{opacity:0,transform:'translateY(34px)'},{opacity:1,transform:'none'}],750)],
+['Desfoque','Entra desfocada e ganha foco.',(d,p)=>run(p,[{opacity:0,filter:'blur(16px)'},{opacity:1,filter:'blur(0)'}],800)],
+['Cortina vermelha','Faixa vermelha sobe, cobre e revela.',(d,p,t,c)=>cobrir(d,p,t,c,{},[{transform:'translateY(101%)'},{transform:'none'}],[{transform:'none'},{transform:'translateY(-101%)'}])],
+['Cortina dourada','Passa da esquerda pra direita em dourado.',(d,p,t,c)=>cobrir(d,p,t,c,{background:'#c9a45c'},[{transform:'translateX(-101%)'},{transform:'none'}],[{transform:'none'},{transform:'translateX(101%)'}])],
+['Golpe de navalha','Um corte diagonal varre a tela e revela a nova.',clip('polygon(0 0,0 0,-30% 100%,-30% 100%)','polygon(0 0,130% 0,100% 100%,-30% 100%)',800)],
+['Persianas','Faixas horizontais abrem, como uma persiana de barbearia.',(d,p)=>{const f=10,a=[];for(let i=0;i<f;i++)a.push(`${i*10}% ${i*10}%,100% ${i*10}%`);const ini=`polygon(0 0,100% 0,100% 0,0 0)`;return run(p,[{clipPath:'polygon(0 0,100% 0,100% 0,0 0)'},{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'}],900)}],
+['Círculo abrindo','Abre do centro, igual ao emblema do logo.',clip('circle(0% at 50% 50%)','circle(75% at 50% 50%)')],
+['Véu escuro','Escurece tudo e a nova surge do preto.',(d,p,t,c)=>cobrir(d,p,t,c,{background:'#000'},[{opacity:0},{opacity:1}],[{opacity:1},{opacity:0}],450)],
+['Empurrar','A nova empurra a antiga pra fora, lado a lado.',(d,p)=>{d.classList.add('on');return Promise.all([run(d,[{transform:'none'},{transform:'translateX(-100%)'}],800),run(p,[{transform:'translateX(100%)'},{transform:'none'}],800)])}],
+['Zoom','A antiga se afasta e a nova cresce de dentro.',(d,p)=>{d.classList.add('on');return Promise.all([run(d,[{transform:'none',opacity:1},{transform:'scale(.85)',opacity:0}],800),run(p,[{transform:'scale(1.2)',opacity:0},{transform:'none',opacity:1}],800)])}],
+['Barra dourada','Uma linha dourada cruza a tela e troca o conteúdo.',(d,p,t,c)=>cobrir(d,p,t,c,{background:'#c9a45c',inset:'0 auto 0 0',width:'8px'},[{transform:'translateX(-10px)'},{transform:'translateX(520px)'}],[{transform:'translateX(520px)'},{transform:'translateX(520px)'}],500)],
+]
+ops.forEach(([nome,desc,fx],n)=>{
+  const op=document.createElement('section');op.className='op'
+  op.innerHTML=`<h2>${n+1}. ${nome}</h2><p>${desc}</p><div class="tela">
+    <div class="pg a on">${P('Corte justo.','Estilo em dia.','Início')}</div>
+    <div class="pg b">${P('Nossos','serviços','Serviços')}</div>
+    <div class="capa"></div>
+    <div class="nav"><span>Lâmina Real</span><button>Trocar de tela</button></div></div>`
+  g.append(op)
+  let [de,para]=op.querySelectorAll('.pg'),ocupado=false
+  op.querySelector('button').onclick=async()=>{
+    if(ocupado)return;ocupado=true
+    const c=op.querySelector('.capa'),coberta=COBERTA.includes(n)
+    const troca=()=>{de.classList.remove('on');para.classList.add('on')}
+    if(!coberta){para.classList.add('on');para.style.zIndex=2;de.style.zIndex=1}
+    await fx(de,para,troca,c)
+    de.classList.remove('on');para.classList.add('on')
+    for(const x of [de,para]){x.getAnimations().forEach(a=>a.cancel());x.style.zIndex=''}
+    ;[de,para]=[para,de];ocupado=false
+  }
+})
+</script>
+</body>
+</html>
