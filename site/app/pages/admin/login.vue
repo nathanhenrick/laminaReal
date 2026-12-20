@@ -109,11 +109,12 @@ async function entrar() {
 
 <style scoped>
 .entrada {
+  color-scheme: dark;
   --ouro: #c9a45c;
   --suave: #b4ac9c;
   --linha-forte: rgba(242, 234, 216, 0.32);
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   min-height: 100vh;
   min-height: 100svh;
   background: radial-gradient(60rem 36rem at 50% -8%, rgba(201, 164, 92, 0.14), transparent 65%), var(--bg);
@@ -123,6 +124,7 @@ async function entrar() {
 }
 
 .lado {
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -130,6 +132,8 @@ async function entrar() {
 }
 
 .miolo {
+  box-sizing: border-box;
+  min-width: 0;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -335,6 +339,17 @@ input::-ms-clear {
 
   .enviar:hover:not(:disabled) {
     background: #ddb96f;
+  }
+}
+
+@media (max-width: 420px) {
+  .lado {
+    padding: 24px 14px;
+  }
+
+  .miolo {
+    gap: 22px;
+    padding: 40px 20px 24px;
   }
 }
 </style>
