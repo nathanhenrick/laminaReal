@@ -23,7 +23,7 @@ const CLASSE_STATUS: Record<string, string> = { pendente: 'etiqueta--pendente', 
       <tr>
         <th class="meio" scope="col">Código</th>
         <th v-for="coluna in colunas" :key="coluna.campo" scope="col" :class="{ meio: coluna.tipo }">{{ coluna.rotulo }}</th>
-        <th class="meio fim" scope="col">Ações</th>
+        <th class="fim direita" scope="col">Ações</th>
       </tr>
     </thead>
     <tbody>
@@ -38,7 +38,7 @@ const CLASSE_STATUS: Record<string, string> = { pendente: 'etiqueta--pendente', 
           <span v-else-if="coluna.tipo === 'data' && linha[coluna.campo]">{{ dataPorExtenso(String(linha[coluna.campo])) }}</span>
           <span v-else>{{ linha[coluna.campo] ?? '—' }}</span>
         </td>
-        <td class="meio fim acoes">
+        <td class="fim acoes">
           <div>
             <slot name="acoes" :linha="linha">
               <AdminAcaoBotao icone="bi-pencil" :rotulo="`Editar ${linha[campoNome]}`" :para="`${base}/${linha.id}`" />
@@ -82,6 +82,10 @@ th {
   text-align: center;
 }
 
+.direita {
+  text-align: right;
+}
+
 .fim {
   width: 1%;
   white-space: nowrap;
@@ -120,8 +124,13 @@ img {
   border-radius: 4px;
 }
 
+.acoes {
+  text-align: right;
+}
+
 .acoes div {
   display: inline-flex;
+  justify-content: flex-end;
   gap: 8px;
 }
 
@@ -174,7 +183,7 @@ img {
   td.acoes {
     padding-top: 8px;
     overflow: visible;
-    text-align: center;
+    text-align: right;
   }
 
   .nada td {
