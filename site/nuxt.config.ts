@@ -1,5 +1,6 @@
 const apiBaseUrl = process.env.NUXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1'
-const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+// Na Vercel, sem a variável, vale o endereço publicado: ele vai no canonical, no sitemap e no Open Graph.
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || (process.env.VERCEL ? 'https://lamina-real.vercel.app' : 'http://localhost:3000')
 const apiOrigin = new URL(apiBaseUrl).origin
 // Na Vercel sem o endereço da API, o painel vira demonstração (app/utils/admin-demo.ts).
 // Ao cadastrar NUXT_PUBLIC_API_BASE_URL lá e publicar de novo, volta o painel de verdade.
