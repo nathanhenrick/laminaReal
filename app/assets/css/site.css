@@ -22,8 +22,8 @@ html.static .site #cena{position:absolute}
 .site .top nav{display:flex;gap:2rem;align-items:center}
 .site .top .direita{display:flex;align-items:center;gap:1rem;margin-left:auto}
 .site .top nav .nav-cta{display:none}
-@media (min-width:1001px){.site .top{position:fixed}.site .top nav{position:absolute;left:50%;transform:translateX(-50%)}}
-@media (max-width:1000px){.site .top nav .nav-cta{display:flex}.site .top .nav-cta-pc{display:none}.site .top .direita{gap:.6rem}}
+@media (min-width:1200px){.site .top{position:fixed}.site .top nav{position:absolute;left:50%;transform:translateX(-50%)}}
+@media (max-width:1199px){.site .top nav .nav-cta{display:flex}.site .top .nav-cta-pc{display:none}.site .top .direita{gap:.6rem}}
 .site .top nav a{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:.4rem 0}
 .site .top nav a:hover{color:var(--ink)}
 .site .top nav .nav-cta{background:var(--red);color:#fff;padding:.7rem 1.4rem;font-weight:600}
@@ -34,7 +34,7 @@ html.static .site #cena{position:absolute}
 .site .top[data-aberto] .menu-btn-barras i:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .site .top[data-aberto] .menu-btn-barras i:nth-child(2){opacity:0}
 .site .top[data-aberto] .menu-btn-barras i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media (max-width:1000px){
+@media (max-width:1199px){
 .site .top{padding:.5rem var(--pad);background:var(--bg);border-bottom:1px solid var(--line);transition:background .3s ease}
 .site .top[data-aberto]{background:var(--bg-menu)}
 .site .top{gap:1rem}
@@ -45,13 +45,13 @@ html.static .site #cena{position:absolute}
   visibility:hidden;opacity:0;clip-path:circle(0 at calc(100% - var(--pad) - 1.4rem) 0);
   transition:clip-path .45s cubic-bezier(.7,0,.2,1),opacity .25s ease,visibility 0s .45s}
 .site .menu-fundo{display:none}
-@media (max-width:1000px){.site .menu-fundo{display:block;position:fixed;inset:0;z-index:19;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+@media (max-width:1199px){.site .menu-fundo{display:block;position:fixed;inset:0;z-index:19;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
 .site .menu-fundo[data-aberto]{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}}
 .site .top[data-aberto] nav{visibility:visible;opacity:1;clip-path:circle(150% at calc(100% - var(--pad) - 1.4rem) 0);transition:clip-path .5s cubic-bezier(.2,.7,.2,1),opacity .2s ease,visibility 0s}
 .site .top nav a{display:flex;align-items:center;min-height:3rem;border-bottom:1px solid var(--line)}
 .site .top nav .nav-cta{justify-content:center;margin-top:1rem;border-bottom:0}}
 @media (max-width:420px){.site .top .logo-marca{--s:.74;gap:.5rem}}
-@media (max-width:1000px){.site .top .logo-txt i{font-size:max(.58rem,calc(.58rem*var(--s)));font-weight:600;letter-spacing:.2em}}
+@media (max-width:1199px){.site .top .logo-txt i{font-size:max(.58rem,calc(.58rem*var(--s)));font-weight:600;letter-spacing:.2em}}
 @media (prefers-reduced-motion:reduce){.site .menu-btn-barras i,.site .top,.site .top nav,.site .menu-fundo{transition:none!important}}
 .site .btn{display:inline-flex;align-items:center;justify-content:center;position:relative;min-height:3.25rem;padding:0 2.25rem;
   background:var(--red);color:#fff;border:1px solid var(--red);border-radius:0;font:600 .8rem/1 var(--sans);
@@ -279,8 +279,8 @@ html.tools3d .site .item:hover .ico,html.tools3d .site .item:focus-visible .ico{
 .site .hero .eyebrow,.site .hero h1,.site .hero .lead{color-scheme:dark;--ink:#f2ead8;--muted:#b4ac9c;--accent:#c9a45c;color:var(--ink)}
 .site .hero .eyebrow{color:var(--accent)}
 .site .hero .lead{color:var(--muted)}
-@media (max-width:1000px){.site .top .nav-cta-pc{display:none}}
-@media (max-width:1000px){.site .hero .info{color-scheme:dark;--ink:#f2ead8;--muted:#b4ac9c;--line:rgba(242,234,216,.16);color:var(--muted)}}
+@media (max-width:1199px){.site .top .nav-cta-pc{display:none}}
+@media (max-width:1199px){.site .hero .info{color-scheme:dark;--ink:#f2ead8;--muted:#b4ac9c;--line:rgba(242,234,216,.16);color:var(--muted)}}
 
 /* Select com as cores do projeto (Chrome/Edge novos; nos outros navegadores usa o padrão com as mesmas cores). */
 .site select,.site ::picker(select){appearance:base-select}
