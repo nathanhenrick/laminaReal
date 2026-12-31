@@ -28,20 +28,19 @@ O back-end (API Laravel) fica em outro repositório: [backendLaminaReal](https:/
 Precisa de Node 20 ou mais novo e da API rodando em `http://localhost:8000`.
 
 ```
-cd site
 npm install
 cp .env.example .env
 npm run dev   # http://localhost:3000
 ```
 
-Variáveis em `site/.env`:
+Variáveis em `.env`:
 
 | Variável | Para que serve |
 |---|---|
 | `NUXT_API_BASE_URL` | Endereço da API (`http://localhost:8000/api/v1`) |
 | `NUXT_PUBLIC_SITE_URL` | Endereço público do site (canonical e sitemap) |
 
-Se a API estiver fora do ar, o site mostra os dados padrão de `site/app/data/padrao.ts`.
+Se a API estiver fora do ar, o site mostra os dados padrão de `app/data/padrao.ts`.
 
 ## Comandos
 
@@ -56,23 +55,18 @@ npm run typecheck  # checagem de tipos
 ## Estrutura
 
 ```
-site/
-  app/
-    components/   # seções, cabeçalho, rodapé, UiBotao e componentes do admin
-    pages/        # rotas do site e do admin
-    data/         # dados padrão, galeria e perguntas frequentes
-    assets/css/   # site.css (público), admin.css e main.css
-  server/routes/  # BFF e sitemap
-  public/img/     # fotos
+app/
+  components/   # seções, cabeçalho, rodapé, UiBotao e componentes do admin
+  pages/        # rotas do site e do admin
+  data/         # dados padrão, galeria e perguntas frequentes
+  assets/css/   # site.css (público), admin.css e main.css
+server/routes/  # BFF e sitemap
+public/img/     # fotos
 ```
 
 ## Pontos de atenção
 
-- **Fotos da galeria:** hoje usa as fotos dos barbeiros. Para fotos reais de cortes, coloque em `site/public/img/galeria/` e edite `site/app/data/galeria.ts`.
+- **Fotos da galeria:** hoje usa as fotos dos barbeiros. Para fotos reais de cortes, coloque em `public/img/galeria/` e edite `app/data/galeria.ts`.
 - **Mapa:** o iframe do Google só carrega depois do clique em "Ver o mapa" (LGPD).
 - **Movimento:** as animações respeitam `prefers-reduced-motion`.
 - **Dados da empresa:** CNPJ, telefone e e-mail são fictícios e devem ser trocados no painel.
-
-## Pastas de apoio
-
-Os arquivos `sugestoes-*.html`, `previa.html` e a pasta `img/` na raiz são sugestões de design e a prévia do site. Não fazem parte do site em produção.
